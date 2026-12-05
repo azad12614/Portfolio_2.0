@@ -8,34 +8,10 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
-/* 7 cards: one wide card on 2 columns (rows 2,2,2,2); two wide cards on 3 columns (rows 2+1, 1+2, 3) */
-@media (min-width: 720px) {
-  .card.wide-2 {
-    grid-column: span 2;
-  }
-}
 @media (min-width: 1080px) {
   .cards {
     grid-template-columns: repeat(3, 1fr);
   }
-  .card.wide-3 {
-    grid-column: span 2;
-  }
-}
-/* A wide card keeps the stacked layout with a banner image (32:9), so it stays the height of its row */
-@media (min-width: 720px) and (max-width: 1079px) {
-  .card.wide-2 .shot {
-    aspect-ratio: 32 / 9;
-  }
-}
-@media (min-width: 1080px) {
-  .card.wide-3 .shot {
-    aspect-ratio: 32 / 9;
-  }
-}
-.card.wide-2 .shot,
-.card.wide-3 .shot {
-  background: var(--line);
 }
 .card {
   overflow: hidden;
@@ -89,13 +65,11 @@
   color: var(--muted);
   font-size: 0.95rem;
 }
-/* Card face: links on the left, the case study trigger on the right, pinned to the bottom */
+/* Card face: links, then the case study trigger on its own row, so it never changes place */
 .face-actions {
   margin-top: auto;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 8px;
   padding-top: 6px;
 }
@@ -106,61 +80,127 @@
 }
 .card .more {
   min-height: 44px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
   font: 500 13px var(--mono);
   color: var(--cyan);
   background: none;
   border: 0;
-  padding: 0;
+  border-top: 1px solid var(--frame);
+  padding: 8px 0 0;
   cursor: pointer;
 }
-.panel {
-  position: absolute;
-  inset: 0;
-  padding: 22px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: var(--glass-strong);
-  /* prefixed line first: the minifier keeps the last of the two */
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  transform: translateY(101%);
-  transition: transform 0.32s ease;
-  visibility: hidden;
-  overflow-y: auto; /* a long case study scrolls inside the card, the card size stays fixed */
+.study {
+  width: min(640px, calc(100% - 32px));
+  max-height: min(86vh, 820px);
+  padding: 0;
+  overflow-y: auto;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
 }
-.card:hover .panel,
-.card.open .panel {
-  transform: none;
-  visibility: visible;
+.study::backdrop {
+  background: rgb(0 0 0 / 0.65);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
-.panel h4 {
-  font: 600 13px var(--mono);
-  color: var(--cyan);
-  margin: 0;
-  letter-spacing: 0.04em;
+/* Glass: a blurred copy fills the area, the whole image sits on top, never cropped */
+.study .visual {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--frame);
 }
-.panel ul {
-  margin: 0;
-  padding-left: 18px;
+.study .visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.study .visual .glow {
+  object-fit: cover;
+  filter: blur(32px) saturate(1.3);
+  transform: scale(1.2); /* hides the soft edge of the blur */
+  opacity: 0.75;
+}
+.study .visual .art {
+  object-fit: contain;
+  padding: 20px;
+  filter: drop-shadow(0 12px 28px rgb(0 0 0 / 0.4));
+}
+/* Wide screens: image left, text right. Only the text scrolls. */
+@media (min-width: 840px) {
+  .study {
+    width: min(1040px, calc(100% - 48px));
+  }
+  .study[open] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: min(80vh, 640px);
+    overflow: hidden;
+  }
+  .study .visual {
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--frame);
+  }
+  .study[open] .content {
+    overflow-y: auto;
+    align-content: start;
+    padding-top: 60px; /* clear of the close button */
+  }
+}
+.study .content {
+  padding: 22px;
   display: grid;
-  gap: 8px;
-  font-size: 0.95rem;
+  gap: 14px;
 }
-.panel .links {
-  margin-top: auto;
+.study h3 {
+  font-size: 1.4rem;
+}
+.study h4 {
+  font: 600 12px var(--mono);
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.study .decision {
+  border-left: 3px solid var(--cyan);
+  padding: 4px 0 4px 14px;
+  display: grid;
+  gap: 6px;
+  font-size: 1.05rem;
+}
+.study .study-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--frame);
+}
+.study .study-facts dt,
+.study .study-facts dd {
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--frame);
+}
+.study .study-facts dt {
+  font: 600 13px/1.8 var(--mono);
+  color: var(--cyan);
+}
+.study .links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-.panel .close {
+.study .close {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 10px;
+  right: 10px;
+  background: var(--bg);
 }
 .archive-head {
   display: flex;
@@ -170,10 +210,6 @@
 }
 .archive-head h3 {
   font-size: 1.1rem;
-}
-.archive-count {
-  font: 400 13px var(--mono);
-  color: var(--muted);
 }
 .archive {
   list-style: none;
@@ -212,4 +248,8 @@
 .archive .lk {
   display: flex;
   gap: 6px;
+}
+.archive-count {
+  font: 400 13px var(--mono);
+  color: var(--muted);
 }

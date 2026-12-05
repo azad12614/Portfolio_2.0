@@ -1,11 +1,10 @@
-import { useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { Fragment, useId, useRef } from "react";
 import { archive, projects } from "../data/projects";
 import { Icon } from "./Icon";
 import "./Projects.css";
 import SectionHead from "./SectionHead";
 
-// Visit live and Source buttons, shared by the card face and its case-study panel
+// Visit live and Source buttons, shared by the card face and its case study
 const ProjectLinks = ({ project }) => (
   <div className="links">
     {project.live && (
@@ -15,36 +14,61 @@ const ProjectLinks = ({ project }) => (
     )}
     {project.source && (
       <a className="btn" href={project.source} aria-label={`${project.title} source code`}>
-        Source <Icon name="ext" size={14} />
+        <Icon name="gh" size={16} /> Source
       </a>
     )}
   </div>
 );
 
-// The case study opens on hover (CSS), on keyboard focus (CSS) or with the trigger (tap, Enter).
-// Esc or the close button shuts it and returns focus to the trigger.
-const ProjectCard = ({ project, index }) => {
-  const [open, setOpen] = useState(false);
-  const moreRef = useRef(null);
-  const closeRef = useRef(null);
-  const panelId = `panel-${index}`;
-  // MTAcademy is wide on 2 and 3 columns; the 4th card (GhorBazar) only on 3 columns
-  const wide = index === 0 ? " wide-2 wide-3" : index === 3 ? " wide-3" : "";
+// A modal dialog. The browser handles Esc and returns focus to the trigger.
+const CaseStudy = ({ project, ref, titleId }) => (
+  <dialog
+    ref={ref}
+    className="study"
+    aria-labelledby={titleId}
+    onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()} // backdrop click
+  >
+    <button className="icon-btn close" type="button" aria-label="Close case study" onClick={() => ref.current.close()}>
+      <Icon name="x" />
+    </button>
+    <div className="visual">
+      <img className="glow" src={project.image} alt="" loading="lazy" />
+      <img className="art" src={project.image} alt="" loading="lazy" />
+    </div>
+    <div className="content">
+      <h4>
+        {project.category} · {project.kind}
+      </h4>
+      <h3 id={titleId}>{project.title}</h3>
+      <div className="decision">
+        <h4>Key decision</h4>
+        <p>{project.keyDecision}</p>
+      </div>
+      <dl className="study-facts">
+        {project.facts.map(([label, text]) => (
+          <Fragment key={label}>
+            <dt>{label}</dt>
+            <dd>{text}</dd>
+          </Fragment>
+        ))}
+      </dl>
+      <h4>Stack</h4>
+      <ul className="chips">
+        {project.tech.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+      <ProjectLinks project={project} />
+    </div>
+  </dialog>
+);
 
-  const show = () => {
-    flushSync(() => setOpen(true)); // the panel must be visible before it can take focus
-    closeRef.current.focus();
-  };
-  const hide = () => {
-    setOpen(false);
-    moreRef.current.focus();
-  };
+const ProjectCard = ({ project }) => {
+  const studyRef = useRef(null);
+  const titleId = useId();
 
   return (
-    <article
-      className={`card glass hoverable${wide}${open ? " open" : ""}`}
-      onKeyDown={(e) => e.key === "Escape" && open && hide()}
-    >
+    <article className="card glass hoverable">
       <div className="shot">
         <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
         <span className="kinds">
@@ -62,38 +86,13 @@ const ProjectCard = ({ project, index }) => {
         </ul>
         <div className="face-actions">
           <ProjectLinks project={project} />
-          <button
-            ref={moreRef}
-            className="more"
-            type="button"
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={show}
-          >
-            Case study ↑
+          <button className="more" type="button" aria-haspopup="dialog" onClick={() => studyRef.current.showModal()}>
+            <span>Case study</span>
+            <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
-      <div className="panel" id={panelId} role="region" aria-label={`${project.title} case study`}>
-        <button
-          ref={closeRef}
-          className="icon-btn close"
-          type="button"
-          aria-label={`Close ${project.title} case study`}
-          onClick={hide}
-        >
-          <Icon name="x" />
-        </button>
-        <h4>{project.title.toUpperCase()} · CASE STUDY</h4>
-        <p>{project.summary}</p>
-        <ul>
-          <li>{project.keyDecision}</li>
-          {project.more.map((m) => (
-            <li key={m}>{m}</li>
-          ))}
-        </ul>
-        <ProjectLinks project={project} />
-      </div>
+      <CaseStudy project={project} ref={studyRef} titleId={titleId} />
     </article>
   );
 };
@@ -104,8 +103,8 @@ const Projects = () => {
       <div className="wrap reveal">
         <SectionHead number="04" label="projects" title="Projects" id="proj-h" />
         <div className="cards">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.title} project={p} index={i} />
+          {projects.map((p) => (
+            <ProjectCard key={p.title} project={p} />
           ))}
         </div>
 

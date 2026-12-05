@@ -9,7 +9,7 @@ Personal portfolio of a full-stack developer. One page with my projects, skills,
 - **Hero and About**: short introduction, highlights and availability.
 - **Experience**: one timeline of work, teaching and education, with details on demand.
 - **Skills**: grouped in layers, from frontend to infrastructure.
-- **Projects**: 7 project cards with a case study on hover, focus or tap, then an archive of smaller builds.
+- **Projects**: 6 project cards, each with a case study pop-up that opens on click, then an archive of smaller builds.
 - **Problem solving**: problems solved per platform and a chart of 14 programming contests.
 - **Awards**: award cards and certificates, each opens full size.
 - **Blog**: the latest posts from my blog.

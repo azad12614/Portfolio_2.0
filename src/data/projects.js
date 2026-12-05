@@ -3,10 +3,9 @@ import cloudCampus from "../assets/Projects/Cloud_Campus.png";
 import ghorBazar from "../assets/Projects/GhorBazar.webp";
 import ladder from "../assets/Projects/Ladder.png";
 import mtAcademy from "../assets/Projects/MTAcademy.webp";
-import nasa from "../assets/Projects/NASA.jpeg";
 import ticketPipeline from "../assets/Projects/Ticket_Pipeline.webp";
 
-// The 7 project cards, in page order. `keyDecision` is the case study's first point.
+// The project cards, in page order. `keyDecision` and `facts` fill the case study.
 export const projects = [
   {
     title: "MTAcademy",
@@ -14,41 +13,14 @@ export const projects = [
     category: "Full stack",
     kind: "Client",
     summary: "A production SaaS platform for corporate training sales, memberships, and quote requests.",
-    keyDecision: "Certificate and PDF generation.",
-    more: [
-      "Fixed admin search and access-control gaps.",
-      "Added Playwright end-to-end coverage for the main flows.",
-      "Private repository: client work under contract.",
+    keyDecision: "Browser tests protect the main user flows.",
+    facts: [
+      ["Product", "Sells corporate training and memberships"],
+      ["My work", "Certificate PDFs, admin search, access control"],
+      ["Code", "Private (client contract)"],
     ],
     tech: ["Next.js", "React", "TypeScript", "FastAPI", "PostgreSQL", "Stripe", "Playwright"],
     live: "https://mtacademy.au/",
-  },
-  {
-    title: "Ticket Pipeline",
-    image: ticketPipeline,
-    category: "Backend",
-    kind: "Solo",
-    summary: "An async, AI-powered support ticket pipeline with two AI phases: triage, then a draft reply.",
-    keyDecision: "A queue-based worker on SQS, so the API never waits on the AI.",
-    more: [
-      "Retry per phase with exponential backoff, and a dead-letter queue for failures.",
-      "Real-time updates through PostgreSQL LISTEN/NOTIFY and Socket.io.",
-      "Request validation with Zod, everything in Docker.",
-    ],
-    tech: ["Node.js", "TypeScript", "Express 5", "PostgreSQL", "SQS", "Socket.io", "Zod"],
-    source: "https://github.com/azad12614/Ticket_Pipeline",
-  },
-  {
-    title: "Cloud Campus",
-    image: cloudCampus,
-    category: "Full stack",
-    kind: "Team",
-    summary: "An academic portal for the IIUC CSE department with dynamic course data.",
-    keyDecision: "Built with an Agile process in a 3-member team.",
-    more: ["REST API for course data.", "A modern design for department content."],
-    tech: ["MongoDB", "Express", "React", "Node.js", "REST"],
-    live: "https://cloud-campus.onrender.com/",
-    source: "https://github.com/azad12614/Cloud_Campus",
   },
   {
     title: "GhorBazar",
@@ -56,30 +28,46 @@ export const projects = [
     category: "Full stack",
     kind: "Team",
     summary: "A building-materials marketplace for Bangladesh, linking buyers with verified vendors.",
-    keyDecision: "Type-safe from database to UI with Drizzle, Hono RPC, and TanStack Start.",
-    more: [
-      "Authentication with Better Auth.",
-      "Built as a team during MB52 training.",
-      "Runs on Bun, with PostgreSQL in Docker.",
+    keyDecision: "One type-safe path from database to screen.",
+    facts: [
+      ["Buyers", "Shop, check out, track orders, review"],
+      ["Vendors", "Add products and handle orders"],
+      ["Admins", "Manage vendors, deals and payouts"],
     ],
     tech: ["TanStack Start", "Hono", "Bun", "Drizzle ORM", "PostgreSQL", "Docker"],
+    live: "https://ghorbazar-web.onrender.com",
     source: "https://github.com/azad12614/GhorBazar",
   },
   {
-    title: "Ayah RTC",
-    image: ayahRtc,
-    category: "Frontend",
-    kind: "Volunteer",
-    summary:
-      "The website of AYAH Research & Training Center, an education and research organization. In progress.",
-    keyDecision: "One static build serves Bangla, English and Arabic, with full right-to-left layout for Arabic.",
-    more: [
-      "Light and dark themes.",
-      "Phase 1 (landing page and Coming Soon pages) built solo, in a team of three developers and a lead.",
-      "Planned next, not built yet: Next.js with Payload CMS on Cloudflare.",
+    title: "Cloud Campus",
+    image: cloudCampus,
+    category: "Full stack",
+    kind: "Team",
+    summary: "An academic portal for the IIUC CSE department with dynamic course data.",
+    keyDecision: "Agile process in a 3-member team.",
+    facts: [
+      ["Students", "Schedules, syllabus, GPA calculator"],
+      ["Department", "Faculty directory, calendar, gallery"],
+      ["Timeline", "5 to 6 months"],
     ],
-    tech: ["HTML", "CSS", "TypeScript", "Bun", "Netlify", "i18n + RTL"],
-    live: "https://ayahrtc.org/",
+    tech: ["MongoDB", "Express", "React", "Node.js", "REST"],
+    live: "https://cloud-campus.onrender.com/",
+    source: "https://github.com/azad12614/Cloud_Campus",
+  },
+  {
+    title: "Ticket Pipeline",
+    image: ticketPipeline,
+    category: "Backend",
+    kind: "Solo",
+    summary: "An async, AI-powered support ticket pipeline with two AI phases: triage, then a draft reply.",
+    keyDecision: "A queue does the AI work, so the API never waits.",
+    facts: [
+      ["AI steps", "Sort the ticket, then draft a reply"],
+      ["Failures", "Retry, then move to a dead-letter queue"],
+      ["Live", "Progress updates over Socket.io"],
+    ],
+    tech: ["Node.js", "TypeScript", "Express 5", "PostgreSQL", "SQS", "Socket.io", "Zod"],
+    source: "https://github.com/azad12614/Ticket_Pipeline",
   },
   {
     title: "CF Ladder",
@@ -87,40 +75,40 @@ export const projects = [
     category: "Full stack",
     kind: "Personal",
     summary: "A Codeforces training platform used by 100+ bootcamp students.",
-    keyDecision: "Cut mentors' manual progress tracking by about 80%.",
-    more: [
-      "Admin controls to manage problem sets.",
-      "Real-time progress tracking for each student.",
-      "JWT authentication.",
+    keyDecision: "Cut mentors' manual tracking by about 80%.",
+    facts: [
+      ["Students", "Problem ladder rated 800 to 1400, with progress"],
+      ["Admins", "Manage problems and approve requests"],
+      ["Users", "100+ bootcamp students"],
     ],
     tech: ["MongoDB", "Express", "React", "Node.js", "JWT"],
     live: "https://cf-ladder.onrender.com/",
     source: "https://github.com/azad12614/Ladder",
   },
   {
-    title: "Learn4Climate",
-    image: nasa,
+    title: "Ayah RTC",
+    image: ayahRtc,
     category: "Frontend",
-    kind: "Team",
-    summary: "A climate education platform built for the NASA International Space Apps Challenge.",
-    keyDecision: "Built under hackathon time limits as a team.",
-    more: [
-      "Climate learning content for students.",
-      "React frontend built with Vite, Tailwind CSS and daisyUI.",
+    kind: "Volunteer",
+    summary: "The website of AYAH Research & Training Center, an education and research organization. In progress.",
+    keyDecision: "One build serves Bangla, English and Arabic.",
+    facts: [
+      ["My work", "Phase 1: landing and Coming Soon pages, solo"],
+      ["Features", "Right-to-left Arabic, light and dark themes"],
+      ["Status", "In progress"],
     ],
-    tech: ["React", "Vite", "Tailwind CSS", "daisyUI"],
-    live: "https://learn4climate.onrender.com/",
-    source: "https://github.com/azad12614/NASA",
+    tech: ["HTML", "CSS", "TypeScript", "Bun", "Netlify", "i18n + RTL"],
+    live: "https://ayahrtc.org/",
   },
 ];
 
 // Smaller builds, one row each
 export const archive = [
   {
-    title: "Portfolio",
-    summary: "This site. React, Vite.",
-    live: "https://azad12614.me/",
-    source: "https://github.com/azad12614/Portfolio_2.0/",
+    title: "Learn4Climate",
+    summary: "Climate education platform for NASA Space Apps. Team project.",
+    live: "https://learn4climate.onrender.com/",
+    source: "https://github.com/azad12614/NASA",
   },
   {
     title: "Task Tracker",
@@ -129,8 +117,21 @@ export const archive = [
     source: "https://github.com/azad12614/TaskTracker",
   },
   {
+    title: "CF Rating",
+    summary: "A Codeforces rating leaderboard for IIUC CSE students.",
+    live: "https://azad12614.github.io/CF_Rating_IIUC/",
+    source: "https://github.com/azad12614/CF_Rating_IIUC",
+  },
+  {
+    title: "Portfolio",
+    summary: "This site, before the redesign. React, Vite.",
+    live: "https://azad12614.me/",
+    source: "https://github.com/azad12614/Portfolio_2.0/",
+  },
+  {
     title: "Hacker News",
     summary: "A clone in vanilla TypeScript with paginated feeds.",
+    live: "https://azad12614.github.io/HackerNews/",
     source: "https://github.com/azad12614/HackerNews",
   },
   {
@@ -145,12 +146,6 @@ export const archive = [
     source: "https://github.com/azad12614/Vibecast",
   },
   {
-    title: "AV Global Path",
-    summary: "A website for an international brokerage firm.",
-    live: "https://azad12614.github.io/av-global-path/",
-    source: "https://github.com/azad12614/av-global-path",
-  },
-  {
     title: "FlyHigh",
     summary: "A water-themed travel agency site.",
     live: "https://azad12614.github.io/FlyHigh/",
@@ -160,12 +155,6 @@ export const archive = [
     title: "Sleepy Heads",
     summary: "Sleep health prediction with machine learning. Team project.",
     source: "https://github.com/azad12614/SleepyHeads",
-  },
-  {
-    title: "CF Rating",
-    summary: "A Codeforces rating leaderboard for IIUC CSE students.",
-    live: "https://azad12614.github.io/CF_Rating_IIUC/",
-    source: "https://github.com/azad12614/CF_Rating_IIUC",
   },
   {
     title: "Color Picker",
