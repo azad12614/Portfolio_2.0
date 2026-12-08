@@ -1,7 +1,7 @@
 import ayahRtc from "../assets/Projects/Ayah_RTC.webp";
 import cloudCampus from "../assets/Projects/Cloud_Campus.png";
 import ghorBazar from "../assets/Projects/GhorBazar.webp";
-import ladder from "../assets/Projects/Ladder.png";
+import ladder from "../assets/Projects/Ladder.webp";
 import mtAcademy from "../assets/Projects/MTAcademy.webp";
 import ticketPipeline from "../assets/Projects/Ticket_Pipeline.webp";
 
@@ -77,7 +77,7 @@ export const projects = [
     summary: "A Codeforces training platform used by 100+ bootcamp students.",
     keyDecision: "Cut mentors' manual tracking by about 80%.",
     facts: [
-      ["Students", "Problem ladder rated 800 to 1400, with progress"],
+      ["Students", "Problem ladder rated 800 to 1400, progress, and an IIUC leaderboard"],
       ["Admins", "Manage problems and approve requests"],
       ["Users", "100+ bootcamp students"],
     ],
@@ -118,8 +118,8 @@ export const archive = [
   },
   {
     title: "CF Rating",
-    summary: "A Codeforces rating leaderboard for IIUC CSE students.",
-    live: "https://azad12614.github.io/CF_Rating_IIUC/",
+    summary: "A Codeforces rating leaderboard for IIUC CSE students. Now a page inside CF Ladder.",
+    live: "https://cf-ladder.onrender.com/leaderboard",
     source: "https://github.com/azad12614/CF_Rating_IIUC",
   },
   {
