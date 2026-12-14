@@ -14,14 +14,14 @@ export const experience = [
   },
   {
     type: "work",
-    meta: "Aug 2026 to present · Contract · Remote",
+    meta: "Aug 2026 to Nov 2026 · Contract · Remote",
     title: "Software Engineer (Contract)",
     org: "Independent · client product mtacademy.au",
     line: "Full-stack features on a production SaaS platform for corporate training, with a senior engineer.",
     details: [
       "Shipped certificate and PDF generation.",
       "Fixed admin search and access-control gaps.",
-      "Added Playwright end-to-end coverage. 342 commits so far.",
+      "Added Playwright end-to-end coverage. 342 commits.",
     ],
   },
   {
