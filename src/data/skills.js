@@ -2,45 +2,46 @@
 export const layers = [
   {
     name: "FRONTEND",
-    skills: ["React", "Next.js", "TanStack", "Tailwind CSS", "Jotai", "Zustand", "Vite", "HTML5", "CSS3"],
+    skills: ["React", "Next.js", "Astro", "TanStack"],
+  },
+  {
+    name: "UI & STATE",
+    skills: ["Tailwind CSS", "daisyUI", "Jotai", "Zustand"],
   },
   {
     name: "BACKEND",
-    skills: ["Node.js", "FastAPI", "Hono", "Express", "Bun", "Socket.io", "Stripe", "REST", "RPC"],
+    skills: ["Node.js", "Express", "FastAPI", "Hono", "Bun", "REST APIs", "Stripe"],
   },
-  { name: "DATA", skills: ["PostgreSQL", "Drizzle ORM", "MongoDB", "Redis", "MySQL"] },
-  { name: "AUTH", skills: ["Zod", "JWT", "Better Auth"] },
   {
-    name: "INFRA",
-    skills: [
-      "Docker",
-      "Git",
-      "GitHub",
-      "SQS (LocalStack)",
-      "ESLint",
-      "Prettier",
-      "Husky",
-      "Render",
-      "Netlify",
-      "Cloudflare",
-    ],
+    name: "DATA",
+    skills: ["PostgreSQL", "MongoDB", "MySQL", "Redis", "Drizzle ORM"],
   },
-  { name: "TESTING", skills: ["Playwright", "Pytest", "Postman", "Selenium", "Apache JMeter"] },
-  { name: "AI TOOLS", skills: ["Claude Code", "OpenCode", "Kilo Code"] },
-  { name: "LANGUAGES", skills: ["TypeScript", "JavaScript", "Python", "C++", "C"] },
+  {
+    name: "AUTH",
+    skills: ["JWT", "Better Auth", "Zod"],
+  },
+  {
+    name: "TOOLS",
+    skills: ["Git", "GitHub", "ESLint", "Prettier", "Husky", "Lefthook", "SQS"],
+  },
+  {
+    name: "DEVOPS & HOSTING",
+    skills: ["Docker", "GitHub Actions", "Cloudflare", "Render", "Netlify"],
+  },
+  {
+    name: "TESTING",
+    skills: ["Playwright", "Pytest", "Vitest", "Postman"],
+  },
+  {
+    name: "AI TOOLS",
+    skills: ["Claude Code", "OpenCode", "Kilo Code"],
+  },
+  {
+    name: "LANGUAGES",
+    skills: ["TypeScript", "JavaScript", "Python", "C++"],
+  },
   {
     name: "OTHERS",
-    skills: [
-      "DSA",
-      "OOP",
-      "SQA",
-      "Open source",
-      "Machine learning",
-      "Agile/Scrum",
-      "Slack",
-      "ClickUp",
-      "Linear",
-      "Trello",
-    ],
+    skills: ["DSA", "OOP", "SQA", "Open source", "Machine learning"],
   },
 ];
