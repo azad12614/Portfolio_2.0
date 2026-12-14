@@ -125,9 +125,11 @@ const Projects = () => {
                     <Icon name="ext" />
                   </a>
                 )}
-                <a className="icon-btn" href={a.source} aria-label={`${a.title} source code`}>
-                  <Icon name="gh" />
-                </a>
+                {a.source && (
+                  <a className="icon-btn" href={a.source} aria-label={`${a.title} source code`}>
+                    <Icon name="gh" />
+                  </a>
+                )}
               </span>
             </li>
           ))}

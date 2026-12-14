@@ -1,6 +1,6 @@
-import ayahRtc from "../assets/Projects/Ayah_RTC.webp";
 import cloudCampus from "../assets/Projects/Cloud_Campus.png";
 import ghorBazar from "../assets/Projects/GhorBazar.webp";
+import jontro from "../assets/Projects/Jontro.webp";
 import ladder from "../assets/Projects/Ladder.webp";
 import mtAcademy from "../assets/Projects/MTAcademy.webp";
 import ticketPipeline from "../assets/Projects/Ticket_Pipeline.webp";
@@ -86,24 +86,30 @@ export const projects = [
     source: "https://github.com/azad12614/Ladder",
   },
   {
-    title: "Ayah RTC",
-    image: ayahRtc,
+    title: "Jontro",
+    image: jontro,
     category: "Frontend",
-    kind: "Volunteer",
-    summary: "The website of AYAH Research & Training Center, an education and research organization. In progress.",
-    keyDecision: "One build serves Bangla, English and Arabic.",
+    kind: "Personal",
+    summary: "Free PDF and image tools that run in your browser. Your files never leave your device.",
+    keyDecision: "All work happens on the device, so there is no upload.",
     facts: [
-      ["My work", "Phase 1: landing and Coming Soon pages, solo"],
-      ["Features", "Right-to-left Arabic, light and dark themes"],
-      ["Status", "In progress"],
+      ["Tools", "27: 14 for PDF, 13 for images"],
+      ["Privacy", "A strict Content Security Policy blocks other sites"],
+      ["Offline", "Works without a network after the first visit"],
     ],
-    tech: ["HTML", "CSS", "TypeScript", "Bun", "Netlify", "i18n + RTL"],
-    live: "https://ayahrtc.org/",
+    tech: ["TypeScript", "Astro", "React", "Tailwind CSS", "Web Workers", "Cloudflare"],
+    live: "https://jontro.azad-jishan2003.workers.dev/",
+    source: "https://github.com/azad12614/jontro",
   },
 ];
 
 // Smaller builds, one row each
 export const archive = [
+  {
+    title: "Ayah RTC",
+    summary: "Website of AYAH Research & Training Center. Volunteer, in progress.",
+    live: "https://ayahrtc.org/",
+  },
   {
     title: "Learn4Climate",
     summary: "Climate education platform for NASA Space Apps. Team project.",
