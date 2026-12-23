@@ -75,7 +75,7 @@ export const projects = [
     category: "Full stack",
     kind: "Personal",
     summary: "A Codeforces training platform used by 100+ bootcamp students.",
-    keyDecision: "Cut mentors' manual tracking by about 80%.",
+    keyDecision: "Tracks progress in real time for 100+ students.",
     facts: [
       ["Students", "Problem ladder rated 800 to 1400, progress, and an IIUC leaderboard"],
       ["Admins", "Manage problems and approve requests"],

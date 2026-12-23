@@ -21,7 +21,7 @@ export const experience = [
     details: [
       "Shipped certificate and PDF generation.",
       "Fixed admin search and access-control gaps.",
-      "Added Playwright end-to-end coverage. 342 commits.",
+      "Added Playwright end-to-end coverage. 410+ commits and 35+ pull requests.",
     ],
   },
   {
@@ -62,7 +62,6 @@ export const experience = [
     title: "Bootcamp Coordinator",
     org: "IIUCCPS",
     line: "Ran weekly coding sessions for 100+ participants with 20+ trainers and mentors.",
-    details: ["Grew program reach by 50% year over year."],
   },
   {
     type: "teaching",
@@ -73,7 +72,6 @@ export const experience = [
     details: [
       "Ran lab sessions and supervised class tests.",
       "Designed coding assignments, and marked class tests and assignments.",
-      "Average class performance rose by 15%.",
     ],
   },
   {

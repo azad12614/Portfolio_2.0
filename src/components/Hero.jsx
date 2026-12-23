@@ -18,8 +18,7 @@ const Hero = () => {
               <h1 id="hero-name">Abdullah Al Azad</h1>
             </div>
             <p className="roles">
-              Full-Stack Developer <span>·</span> TypeScript &amp; Modern Web Stack <span>·</span>{" "}
-              Competitive Programmer
+              Full-Stack Engineer <span>|</span> Competitive Programmer
             </p>
             <p className="lead">
               I build TypeScript products end to end, from Next.js frontends to queue-backed Node and
@@ -55,8 +54,8 @@ const Hero = () => {
         </div>
         <ul className="proof" aria-label="Highlights">
           <li>
-            <b>342</b>
-            <span>commits on a paid client contract</span>
+            <b>410+</b>
+            <span>commits and 35+ pull requests on a paid client contract</span>
           </li>
           <li>
             <b>1400+</b>

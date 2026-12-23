@@ -38,8 +38,19 @@ function useRevealOnView() {
   }, []);
 }
 
+// Sections mount after the browser's own hash jump, so a deep link like /#blog
+// would stay at the top. Scroll to the target once the first render has committed.
+function useHashScroll() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, []);
+}
+
 const HomePage = () => {
   useRevealOnView();
+  useHashScroll();
 
   return (
     <>
